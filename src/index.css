@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+  --card: 270 50% 5%;
+  --card-foreground: 0 0% 100%;
+  --popover: 270 50% 5%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 270 50% 25%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 270 20% 12%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 270 15% 18%;
+  --muted-foreground: 270 10% 65%;
+  --accent: 270 45% 35%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 270 20% 15%;
+  --input: 270 20% 15%;
+  --ring: 270 45% 35%;
+  --radius: 0px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-black text-white antialiased;
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  }
+}
+
+/* Editorial Typography */
+.font-display {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-sans {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Custom scrollbar - minimal */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2d1b4e;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4a3065;
+}
+
+/* Editorial Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes lineExpand {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes subtleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1.2s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 1s ease-out forwards;
+}
+
+.animate-reveal {
+  animation: reveal 1.5s ease-out forwards;
+}
+
+.animate-line-expand {
+  animation: lineExpand 1.5s ease-out forwards;
+}
+
+.animate-subtle-float {
+  animation: subtleFloat 4s ease-in-out infinite;
+}
+
+/* Editorial Effects */
+.text-reveal {
+  clip-path: inset(0 100% 0 0);
+}
+
+.text-reveal.revealed {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1s ease-out;
+}
+
+/* Editorial line */
+.editorial-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #4a3065, transparent);
+}
+
+/* Image treatment */
+.image-editorial {
+  filter: contrast(1.05) saturate(0.95);
+}
+
+/* Purple accent */
+.text-purple-editorial {
+  color: #8b5a9f;
+}
+
+.bg-purple-editorial {
+  background-color: #2d1b4e;
+}
+
+.border-purple-editorial {
+  border-color: #4a3065;
+}
+
+/* Magazine spread layout */
+.magazine-spread {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .magazine-spread {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Editorial spacing */
+.editorial-spacing {
+  letter-spacing: 0.25em;
+}
+
+/* Quote styling */
+.editorial-quote {
+  position: relative;
+  padding-left: 2rem;
+  border-left: 1px solid #4a3065;
+}
+
+/* Number styling */
+.editorial-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  color: #8b5a9f;
+}
+
+/* Caption styling */
+.editorial-caption {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #8b5a9f;
+}
+
+/* Hover effects */
+.editorial-hover {
+  transition: all 0.6s ease;
+}
+
+.editorial-hover:hover {
+  transform: translateY(-4px);
+}
+
+/* Grain overlay */
+.grain-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* Selection */
+::selection {
+  background: #4a3065;
+  color: white;
+}
